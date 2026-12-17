@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acme Events</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Acme Events</h1>
+    <div id="userbox" hidden>
+      <span id="username"></span>
+      <button id="logout" class="ghost">Log out</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Login / sign-up -->
+    <section id="auth" class="panel narrow">
+      <h2 id="authTitle">Log in</h2>
+      <form id="authForm">
+        <label id="nameRow" hidden>Full name <input name="full_name" autocomplete="name"></label>
+        <label id="deptRow" hidden>Department <input name="department"></label>
+        <label>Work email <input name="email" type="email" required autocomplete="email"></label>
+        <label>Password <input name="password" type="password" minlength="8" required autocomplete="current-password"></label>
+        <button type="submit" id="authSubmit">Log in</button>
+      </form>
+      <p class="muted"><span id="authHint">New here?</span> <button id="authToggle" class="link">Create an account</button></p>
+    </section>
+
+    <!-- Main application -->
+    <section id="app" hidden>
+      <nav class="toolbar">
+        <div class="tabs">
+          <button class="tab active" data-tab="events">All events</button>
+          <button class="tab" data-tab="mine">My registrations</button>
+        </div>
+        <div class="actions">
+          <select id="categoryFilter" aria-label="Filter by category">
+            <option value="">All categories</option>
+            <option value="product_launch">Product launch</option>
+            <option value="workshop">Workshop / training</option>
+            <option value="team_building">Team building</option>
+            <option value="conference">Conference</option>
+          </select>
+          <button id="newEvent">New event</button>
+        </div>
+      </nav>
+      <div id="list"></div>
+    </section>
+  </main>
+
+  <!-- Create / edit event -->
+  <dialog id="eventDialog">
+    <form id="eventForm" method="dialog">
+      <h2 id="dialogTitle">New event</h2>
+      <label>Title <input name="title" minlength="3" maxlength="100" required></label>
+      <label>Description <textarea name="description" rows="3" maxlength="1000"></textarea></label>
+      <label>Category
+        <select name="category" required>
+          <option value="product_launch">Product launch</option>
+          <option value="workshop">Workshop / training</option>
+          <option value="team_building">Team building</option>
+          <option value="conference">Conference</option>
+        </select>
+      </label>
+      <label>Date and time <input name="event_date" type="datetime-local" required></label>
+      <label>Location <input name="location" maxlength="200" required></label>
+      <label>Maximum attendees <input name="max_capacity" type="number" min="1" required></label>
+      <div class="row">
+        <button type="button" id="cancelDialog" class="ghost">Cancel</button>
+        <button type="submit">Save event</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
